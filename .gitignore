@@ -1,0 +1,18 @@
+# Python-generated files
+.venv/
+.env
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+dist/
+build/
+.DS_Store
+*.log
+.streamlit/
+.vscode/
+.idea/
+node_modules/
+
+# Virtual environments
+.venv

@@ -1,0 +1,154 @@
+/*
+ * Calculator UI Styles
+ * -------------------------------------------------
+ * Root variables for easy theming and spacing.
+ */
+:root {
+  /* Colors */
+  --color-bg: #f5f7fa;               /* page background */
+  --color-calculator-bg: #ffffff;   /* calculator container */
+  --color-display-bg: #e9ecef;      /* display background */
+  --color-display-text: #212529;   /* display text */
+  --color-operator-bg: #ff9500;     /* operator buttons */
+  --color-operator-text: #ffffff;
+  --color-equals-bg: #34c759;       /* equals button */
+  --color-equals-text: #ffffff;
+  --color-clear-bg: #ff3b30;        /* clear button */
+  --color-clear-text: #ffffff;
+  --color-btn-bg: #f1f3f5;          /* default button */
+  --color-btn-text: #212529;
+  --color-error-bg: #ffdddd;        /* error display */
+
+  /* Sizing */
+  --font-base: 1rem;                /* base font size */
+  --font-display: 2rem;             /* display font size */
+  --spacing: 0.5rem;                /* generic spacing */
+  --border-radius: 0.5rem;
+  --max-calculator-width: 320px;
+}
+
+/* -------------------------------------------------
+ * Page layout – centre the calculator
+ */
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-bg);
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  font-size: var(--font-base);
+}
+
+/* -------------------------------------------------
+ * Calculator container
+ */
+.calculator {
+  width: 100%;
+  max-width: var(--max-calculator-width);
+  background-color: var(--color-calculator-bg);
+  border: 1px solid #ddd;
+  border-radius: var(--border-radius);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  padding: var(--spacing);
+  box-sizing: border-box;
+}
+
+/* -------------------------------------------------
+ * Display – shows the current expression / result
+ */
+.display {
+  background-color: var(--color-display-bg);
+  color: var(--color-display-text);
+  font-size: var(--font-display);
+  text-align: right;
+  padding: calc(var(--spacing) * 0.75) var(--spacing);
+  border-radius: var(--border-radius);
+  overflow-x: auto;
+  white-space: nowrap;
+  margin-bottom: var(--spacing);
+}
+
+.display.error {
+  background-color: var(--color-error-bg);
+}
+
+/* -------------------------------------------------
+ * Buttons grid – CSS Grid layout
+ */
+.buttons-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+/* -------------------------------------------------
+ * Button base style
+ */
+.calc-btn {
+  background-color: var(--color-btn-bg);
+  color: var(--color-btn-text);
+  border: none;
+  border-radius: var(--border-radius);
+  font-size: 1rem;
+  padding: calc(var(--spacing) * 0.75) 0;
+  cursor: pointer;
+  transition: background-color 0.2s, transform 0.1s;
+}
+
+.calc-btn:hover,
+.calc-btn:focus {
+  background-color: #d0d4d8;
+  outline: none;
+  transform: translateY(1px);
+}
+
+/* -------------------------------------------------
+ * Specific button types via data-action attribute
+ */
+.calc-btn[data-action="operator"] {
+  background-color: var(--color-operator-bg);
+  color: var(--color-operator-text);
+}
+
+.calc-btn[data-action="operator"]:hover,
+.calc-btn[data-action="operator"]:focus {
+  background-color: #e68a00;
+}
+
+.calc-btn[data-action="equals"] {
+  background-color: var(--color-equals-bg);
+  color: var(--color-equals-text);
+}
+
+.calc-btn[data-action="equals"]:hover,
+.calc-btn[data-action="equals"]:focus {
+  background-color: #28a745;
+}
+
+.calc-btn[data-action="clear"] {
+  background-color: var(--color-clear-bg);
+  color: var(--color-clear-text);
+}
+
+.calc-btn[data-action="clear"]:hover,
+.calc-btn[data-action="clear"]:focus {
+  background-color: #d32f2f;
+}
+
+/* -------------------------------------------------
+ * Responsive adjustments for small screens
+ */
+@media (max-width: 400px) {
+  :root {
+    --font-base: 0.875rem;
+    --font-display: 1.5rem;
+    --spacing: 0.4rem;
+  }
+
+  .calc-btn {
+    padding: calc(var(--spacing) * 0.6) 0;
+    font-size: 0.9rem;
+  }
+}

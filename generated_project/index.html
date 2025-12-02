@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculator</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+    <div id="calculator" class="calculator">
+        <div id="display" class="display" aria-live="polite">0</div>
+        <div class="buttons-grid">
+            <!-- Row 1 -->
+            <button type="button" class="calc-btn" data-action="clear" data-value="C" aria-label="Clear">C</button>
+            <button type="button" class="calc-btn" data-action="operator" data-value="/" aria-label="Divide">/</button>
+            <button type="button" class="calc-btn" data-action="operator" data-value="*" aria-label="Multiply">*</button>
+            <button type="button" class="calc-btn" data-action="operator" data-value="-" aria-label="Subtract">-</button>
+            <!-- Row 2 -->
+            <button type="button" class="calc-btn" data-action="digit" data-value="7">7</button>
+            <button type="button" class="calc-btn" data-action="digit" data-value="8">8</button>
+            <button type="button" class="calc-btn" data-action="digit" data-value="9">9</button>
+            <button type="button" class="calc-btn" data-action="operator" data-value="+" aria-label="Add">+</button>
+            <!-- Row 3 -->
+            <button type="button" class="calc-btn" data-action="digit" data-value="4">4</button>
+            <button type="button" class="calc-btn" data-action="digit" data-value="5">5</button>
+            <button type="button" class="calc-btn" data-action="digit" data-value="6">6</button>
+            <button type="button" class="calc-btn" data-action="equals" data-value="=" aria-label="Equals">=</button>
+            <!-- Row 4 -->
+            <button type="button" class="calc-btn" data-action="digit" data-value="1">1</button>
+            <button type="button" class="calc-btn" data-action="digit" data-value="2">2</button>
+            <button type="button" class="calc-btn" data-action="digit" data-value="3">3</button>
+            <button type="button" class="calc-btn" data-action="decimal" data-value="." aria-label="Decimal point">.</button>
+            <!-- Row 5 -->
+            <button type="button" class="calc-btn" data-action="digit" data-value="0" style="grid-column: span 2;">0</button>
+        </div>
+    </div>
+    <script type="module" src="script.js"></script>
+</body>
+</html>
